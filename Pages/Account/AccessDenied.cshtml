@@ -1,0 +1,62 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Account.AccessDeniedModel
+
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h3 class="mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i> Access Denied</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="mb-3 text-center text-secondary">You do not have permission to access this page.</p>
+                    @if (!string.IsNullOrEmpty(Model.ReturnUrl))
+                    {
+                        <div class="alert alert-info" role="alert">
+                            <i class="bi bi-link-45deg me-2"></i> Requested URL: @Model.ReturnUrl
+                        </div>
+                    }
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a asp-page="/Index" class="btn btn-primary btn-lg"><i class="bi bi-house-door-fill me-2"></i> Go to Home</a>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center py-2">
+                    If you believe this is an error, please contact the system administrator.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-header {
+        border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .card-footer {
+        border-top: 2px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+    .alert-info {
+        background-color: #e7f5ff;
+        border-color: #cde7ff;
+        color: #0c6380;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">

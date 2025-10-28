@@ -1,0 +1,54 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Profile.IndexModel
+@{
+    ViewData["Title"] = "Your Profile";
+}
+
+<div class="container mt-5">
+    <h1 class="text-maroon">@ViewData["Title"]</h1>
+    <hr class="border-maroon" />
+
+    @if (Model.CurrentUser != null)
+    {
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <h5 class="card-title text-naive-blue">User Details</h5>
+                <dl class="row">
+                   
+                    <dt class="col-sm-3 text-naive-blue">Username:</dt>
+                    <dd class="col-sm-9 text-maroon">@Model.CurrentUser.UserName</dd>
+
+                    <dt class="col-sm-3 text-naive-blue">Email:</dt>
+                    <dd class="col-sm-9 text-maroon">@Model.CurrentUser.Email</dd>
+
+                    @if (!string.IsNullOrEmpty(Model.CurrentUser.Name))
+                    {
+                        <dt class="col-sm-3 text-naive-blue">First Name:</dt>
+                        <dd class="col-sm-9 text-maroon">@Model.CurrentUser.Name</dd>
+                    }
+
+                   
+                </dl>
+               
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="text-danger">Error loading user profile.</p>
+    }
+</div>
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .border-maroon {
+        border-color: maroon;
+    }
+
+    .text-naive-blue {
+        color: #000080;
+    }
+</style>

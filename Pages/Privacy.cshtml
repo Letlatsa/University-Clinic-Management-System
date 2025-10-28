@@ -1,0 +1,102 @@
+﻿@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "System Usage Policy";
+}
+
+<h1 class="text-maroon">@ViewData["Title"]</h1>
+
+<p class="text-naive-blue">This University Clinic Management System is designed to streamline clinic operations and enhance patient care. Access to system features is role-based, ensuring data security and efficient workflow.</p>
+
+<h2 class="text-maroon">Role-Based Access and Functionality:</h2>
+
+<ul class="list-unstyled">
+    <li class="mb-3">
+        <strong class="text-naive-blue">Admin:</strong>
+        <ul class="list-unstyled ml-4">
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Full access to all system modules.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Manages users, doctors, patients, appointments, and medical records.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Responsible for system configuration and maintenance.</li>
+        </ul>
+    </li>
+    <li class="mb-3">
+        <strong class="text-naive-blue">Nurse:</strong>
+        <ul class="list-unstyled ml-4">
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Manages patient information and medical records.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Schedules and manages patient appointments.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Can create new patient records.</li>
+        </ul>
+    </li>
+    <li class="mb-3">
+        <strong class="text-naive-blue">Assistant:</strong>
+        <ul class="list-unstyled ml-4">
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Manages patient information and medical records.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Limited access compared to Nurses, focusing on data entry and management.</li>
+        </ul>
+    </li>
+    <li class="mb-3">
+        <strong class="text-naive-blue">Staff/Student:</strong>
+        <ul class="list-unstyled ml-4">
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Can view and create their own appointments.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Can view their own medical records.</li>
+            <li class="mb-1"><i class="fas fa-check-circle mr-2 text-naive-blue"></i> Limited access to other patient data for privacy reasons.</li>
+        </ul>
+    </li>
+</ul>
+
+<h2 class="text-maroon">Data Security and Privacy:</h2>
+
+<p class="text-naive-blue">
+    All user data and patient medical records are treated with the utmost confidentiality. Access is strictly controlled based on user roles and permissions.
+    The system complies with all relevant data protection regulations.
+</p>
+
+<h2 class="text-maroon">System Usage Guidelines:</h2>
+
+<ul class="list-unstyled">
+    <li class="mb-2"><i class="fas fa-exclamation-triangle mr-2 text-danger"></i> Users are responsible for maintaining the confidentiality of their login credentials.</li>
+    <li class="mb-2"><i class="fas fa-exclamation-triangle mr-2 text-danger"></i> Unauthorized access or misuse of the system is strictly prohibited.</li>
+    <li class="mb-2"><i class="fas fa-exclamation-triangle mr-2 text-danger"></i> All user actions are logged for auditing purposes.</li>
+    <li class="mb-2"><i class="fas fa-exclamation-triangle mr-2 text-danger"></i> Users must adhere to the clinic's data handling and privacy policies.</li>
+</ul>
+
+<p class="text-naive-blue">
+    For any questions or concerns regarding system usage or data privacy, please contact the system administrator.
+</p>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .text-naive-blue {
+        color: #000080;
+    }
+
+    .list-unstyled {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .ml-4 {
+        margin-left: 1.5rem;
+    }
+
+    .mr-2 {
+        margin-right: 0.5rem;
+    }
+
+    .mb-1 {
+        margin-bottom: 0.25rem;
+    }
+
+    .mb-2 {
+        margin-bottom: 0.5rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 1rem;
+    }
+</style>

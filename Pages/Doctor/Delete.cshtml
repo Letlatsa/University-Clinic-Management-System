@@ -1,0 +1,70 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Doctor.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Doctor";
+}
+
+<h1 class="text-maroon">Delete Doctor</h1>
+
+<h3 class="text-maroon">Are you sure you want to delete this doctor?</h3>
+
+<div>
+    <h4 class="text-naive-blue">Doctor Details</h4>
+    <hr class="border-maroon" />
+    <dl class="row">
+        <dt class="col-sm-2 text-naive-blue">
+            @Html.DisplayNameFor(model => model.Doctors.Name)
+        </dt>
+        <dd class="col-sm-10 text-maroon">
+            @Html.DisplayFor(model => model.Doctors.Name)
+        </dd>
+        <dt class="col-sm-2 text-naive-blue">
+            @Html.DisplayNameFor(model => model.Doctors.Specialization)
+        </dt>
+        <dd class="col-sm-10 text-maroon">
+            @Html.DisplayFor(model => model.Doctors.Specialization)
+        </dd>
+        <dt class="col-sm-2 text-naive-blue">
+            @Html.DisplayNameFor(model => model.Doctors.ContactInfo)
+        </dt>
+        <dd class="col-sm-10 text-maroon">
+            @Html.DisplayFor(model => model.Doctors.ContactInfo)
+        </dd>
+    </dl>
+
+    <form method="post" class="text-center">
+        <input type="hidden" asp-for="Doctors.DoctorId" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-page="./Index" class="link-naive-blue btn btn-secondary">Back to List</a>
+    </form>
+</div>
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .border-maroon {
+        border-color: maroon;
+    }
+
+    .text-naive-blue {
+        color: #000080;
+    }
+
+    .link-naive-blue {
+        color: #000080;
+        text-decoration: none;
+    }
+
+        .link-naive-blue:hover {
+            text-decoration: underline;
+        }
+
+    .btn-secondary {
+        background-color: lightgray;
+        color: black;
+        border: none;
+    }
+</style>

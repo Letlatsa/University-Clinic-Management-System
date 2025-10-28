@@ -1,0 +1,83 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Doctor.IndexModel
+
+@{
+    ViewData["Title"] = "Doctor List";
+}
+
+<h1 class="text-maroon">Doctor List</h1>
+
+<p>
+    <a asp-page="Create" class="link-naive-blue btn btn-success">Create New</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th class="text-naive-blue">
+                @Html.DisplayNameFor(model => model.Doctors[0].Name)
+            </th>
+            <th class="text-naive-blue">
+                @Html.DisplayNameFor(model => model.Doctors[0].Specialization)
+            </th>
+            <th class="text-naive-blue">
+                @Html.DisplayNameFor(model => model.Doctors[0].ContactInfo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Doctors)
+        {
+            <tr>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.Specialization)
+                </td>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.ContactInfo)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.DoctorId" class="link-naive-blue btn btn-primary btn-sm">Edit</a>
+                    <a asp-page="./Details" asp-route-id="@item.DoctorId" class="link-naive-blue btn btn-info btn-sm">Details</a>
+                    <a asp-page="./Delete" asp-route-id="@item.DoctorId" class="link-naive-blue btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .text-naive-blue {
+        color: #000080;
+    }
+
+    .link-naive-blue {
+        color: #000080;
+        text-decoration: none;
+    }
+
+        .link-naive-blue:hover {
+            text-decoration: underline;
+        }
+
+    .btn-success {
+        background-color: darkgreen;
+        border-color: darkgreen;
+    }
+
+        .btn-success:hover {
+            background-color: green;
+            border-color: green;
+        }
+
+    .btn-primary, .btn-info, .btn-danger {
+        margin-right: 5px; /* Add spacing between buttons */
+    }
+</style>

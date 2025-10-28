@@ -1,0 +1,121 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Patient.IndexModel
+
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h1 class="text-maroon">Patients</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-maroon text-white">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead class="thead-naive-blue">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Patients[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Patients[0].DateOfBirth)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Patients[0].ContactInfo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Patients[0].Address)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Patients)
+        {
+            <tr>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.DateOfBirth)
+                </td>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.ContactInfo)
+                </td>
+                <td class="text-maroon">
+                    @Html.DisplayFor(modelItem => item.Address)
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.PatientId" class="btn btn-sm btn-outline-naive-blue mr-1">Edit</a>
+                    <a asp-page="./Details" asp-route-id="@item.PatientId" class="btn btn-sm btn-outline-naive-blue mr-1">Details</a>
+                    <a asp-page="./Delete" asp-route-id="@item.PatientId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .link-naive-blue {
+        color: #000080;
+        text-decoration: none;
+    }
+
+        .link-naive-blue:hover {
+            text-decoration: underline;
+        }
+
+    .btn-maroon {
+        background-color: maroon;
+        color: white;
+        border: none;
+    }
+
+        .btn-maroon:hover {
+            background-color: darkred;
+        }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f9f2f4; /* Light maroon */
+    }
+
+    .thead-naive-blue {
+        background-color: #000080;
+        color: white;
+    }
+
+    .btn-outline-naive-blue {
+        border-color: #000080;
+        color: #000080;
+    }
+
+        .btn-outline-naive-blue:hover {
+            background-color: #e6e6fa;
+            color: #000080;
+        }
+
+    .btn-outline-danger {
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+
+        .btn-outline-danger:hover {
+            background-color: #f8d7da;
+            color: #dc3545;
+        }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        border-radius: 0.2rem;
+    }
+
+    .mr-1 {
+        margin-right: 0.25rem;
+    }
+</style>

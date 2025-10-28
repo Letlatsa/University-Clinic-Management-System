@@ -1,0 +1,106 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Appointment.EditModel
+
+@{
+    ViewData["Title"] = "Edit Appointment";
+}
+
+<h1 class="text-maroon">Edit Appointment</h1>
+<hr class="border-maroon" />
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Appointments.appointmentId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Appointments.PatientName" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Patient Name
+                </label>
+                <input asp-for="Appointments.PatientName" class="form-control" />
+                <span asp-validation-for="Appointments.PatientName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Appointments.DoctorId" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Doctor
+                </label>
+                <select asp-for="Appointments.DoctorId" class="form-control" asp-items="Model.DoctorList">
+                    <option value="">-- Select Doctor --</option>
+                </select>
+                <span asp-validation-for="Appointments.DoctorId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Appointments.AppointmentDate" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Appointment Date
+                </label>
+                <input asp-for="Appointments.AppointmentDate" class="form-control" type="date" />
+                <span asp-validation-for="Appointments.AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Appointments.appointmentTime" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Appointment Time
+                </label>
+                <input asp-for="Appointments.appointmentTime" class="form-control" type="time" />
+                <span asp-validation-for="Appointments.appointmentTime" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Appointments.Status" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Status
+                </label>
+                <select asp-for="Appointments.Status" class="form-control" asp-items="Model.StatusList">
+                    <option value="">-- Select Status --</option>
+                </select>
+                <span asp-validation-for="Appointments.Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group text-center">
+                <input type="submit" value="Save" class="btn btn-maroon text-white" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a asp-page="./Index" class="link-naive-blue">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .border-maroon {
+        border-color: maroon;
+    }
+
+    .link-naive-blue {
+        color: #000080;
+        text-decoration: none;
+    }
+
+        .link-naive-blue:hover {
+            text-decoration: underline;
+        }
+
+    .btn-maroon {
+        background-color: maroon;
+        border-color: maroon;
+    }
+
+        .btn-maroon:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+</style>
+

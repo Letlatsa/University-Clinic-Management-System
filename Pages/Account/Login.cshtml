@@ -1,0 +1,90 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<h1 class="text-center text-maroon mb-4">Log In</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <section class="border p-4 rounded shadow bg-transparent">
+            <form id="account" method="post">
+                <hr class="border-maroon" />
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="form-group mb-3">
+                    <label asp-for="Input.Username" class="text-naive-blue">Username</label>
+                    <input asp-for="Input.Username" class="form-control bg-transparent text-white" />
+                    <span asp-validation-for="Input.Username" class="text-danger"></span>
+                </div>
+                <div class="form-group mb-3">
+                    <label asp-for="Input.Password" class="text-naive-blue">Password</label>
+                    <input asp-for="Input.Password" type="password" class="form-control bg-transparent text-white" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="form-group text-center">
+                    <button type="submit" class="btn btn-maroon text-white">Log in</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    body {
+        background-image: url('/Botho.jpg'); /* Adjust the path based on your project structure */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    /* Make section and form transparent */
+    section {
+        background-color: rgba(255, 255, 255, 0); /* Fully transparent */
+        border: none; /* Remove borders if necessary */
+        box-shadow: none; /* Remove shadow */
+    }
+
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.7) !important; /* Light background */
+        color: black !important; /* Force black text */
+        border: 1px solid white;
+    }
+
+        .form-control::placeholder {
+            color: rgba(0, 0, 0, 0.6); /* Darker placeholder text */
+        }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.9) !important; /* Even lighter when typing */
+            color: black !important; /* Ensure text remains black */
+        }
+
+
+    .text-maroon {
+        color: maroon;
+    }
+
+    .border-maroon {
+        border-color: maroon;
+    }
+
+    .btn-maroon {
+        background-color: maroon;
+        border-color: maroon;
+    }
+
+        .btn-maroon:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+
+    .text-naive-blue {
+        color: black;
+    }
+</style>

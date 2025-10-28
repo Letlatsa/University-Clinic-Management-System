@@ -1,0 +1,32 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to University Clinic Management System</h1>
+    <p>This system is designed to streamline clinic operations and improve patient care.</p>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Key Features</h5>
+                    <ul>
+                        <li>Patient Record Management</li>
+                        <li>Appointment Scheduling</li>
+                        <li>Treatment Management</li>
+                        <li>User Role Management</li>
+                        <li>Reporting and Analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <p>Please <a asp-page="/Account/Login">log in</a> to access the system.</p>
+    </div>
+
+</div>

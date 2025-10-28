@@ -1,0 +1,46 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.Admin.ManageUsersModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityUser> UserManager
+@inject RoleManager<IdentityRole> RoleManager
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<h2>Manage Users</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Roles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.UserName</td>
+                    <td>
+                        <select id="userRole-@user.Id" name="userRoles[@user.Id]">
+                            @foreach (var role in RoleManager.Roles)
+                            {
+                                <option value="@role.Name" selected="@(await UserManager.IsInRoleAsync(user, role.Name) ? "selected" : null)">@role.Name</option>
+                            }
+                        </select>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>
+
+<script>
+    // JavaScript to prevent form submission on select change
+    document.querySelectorAll('select').forEach(select => {
+        select.addEventListener('change', function () {
+            // No need to submit the form here, the button will handle it
+        });
+    });
+</script>

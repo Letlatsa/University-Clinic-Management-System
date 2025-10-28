@@ -1,0 +1,345 @@
+﻿@using Microsoft.AspNetCore.Http;
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+@using University_Clinic_Management_System.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BOTHO University Clinic Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/University_Clinic_Management_System.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            background-color: rgba(255, 255, 255, 0);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-image: url('/Botho.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+        }
+
+
+        .navbar {
+            background-color: maroon !important;
+            position: relative;
+            padding-left: 110px !important; 
+            display: flex; 
+            align-items: center; 
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+
+        .sidebar {
+            color: #333;
+            padding: 20px;
+            height: calc(100vh - 56px - 60px);
+            position: fixed;
+            left: 0;
+            top: 56px;
+            width: 250px;
+            overflow-y: auto;
+            background-color: #f0f0f0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            transform: translateX(-250px);
+            transition: transform 0.3s ease-in-out;
+            z-index: 10;
+        }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar a {
+                color: #000080;
+                text-decoration: none;
+                display: block;
+                padding: 10px;
+                border-radius: 5px;
+                margin-bottom: 5px;
+                transition: background-color 0.3s;
+                display: flex;
+                align-items: center;
+            }
+
+                .sidebar a i {
+                    margin-right: 10px;
+                }
+
+                .sidebar a:hover {
+                    background-color: #e6e6fa;
+                }
+
+        .content {
+            margin-left: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            flex-grow: 1;
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+            .content.sidebar-open {
+                margin-left: 270px;
+            }
+
+        .footer {
+            background-color: maroon !important;
+            color: white !important;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: auto;
+        }
+
+        .btn-maroon {
+            background-color: maroon;
+            color: white;
+            border-color: maroon;
+        }
+
+            .btn-maroon:hover {
+                background-color: darkred;
+                border-color: darkred;
+            }
+
+        .login-logout-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+            .login-logout-container a {
+                color: white !important;
+                text-decoration: none;
+                margin-left: 10px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+                .login-logout-container a i {
+                    margin-right: 5px;
+                }
+
+        .menu-toggle {
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            z-index: 11;
+            display: none;
+        }
+
+        @@media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .content {
+                margin-left: 0 !important;
+            }
+
+                .content.sidebar-open {
+                    margin-left: 270px !important;
+                }
+        }
+
+        .bg-maroon {
+            background-color: maroon !important;
+        }
+
+        .card {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+       
+        .logo-container {
+            position: absolute;
+            top: 7px; 
+            left: 15px; 
+            z-index: 12; 
+            display: flex; 
+            align-items: center;
+            margin-right: 10px; 
+        }
+
+            .logo-container img {
+                height: 45px;
+                width: 45px; 
+                border-radius: 50%; 
+                object-fit: cover; 
+            }
+
+        
+        .navbar-brand {
+            margin-left: 55px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="~/BothoLogo.png" alt="BOTHO University Logo" />
+        </div>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
+            <div class="container">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">BOTHO University Clinic Management System</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="login-logout-container">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <a asp-page="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    }
+                    else
+                    {
+                        <a asp-page="/Account/Login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <div class="sidebar open" id="sidebar">
+            @if (User.IsInRole("Admin"))
+            {
+                <a href="/User/Index"><i class="fas fa-users"></i> Users</a>
+                <a href="/Doctor/Index"><i class="fas fa-user-md"></i> Doctors</a>
+                <a href="/Patient/Index"><i class="fas fa-hospital-user"></i> Patients</a>
+                <a href="/Appointment/Index"><i class="fas fa-calendar-alt"></i> Appointments</a>
+                <a href="/MedicalRecord/Index"><i class="fas fa-file-medical-alt"></i> Medical Records</a>
+                <a href="/User/Create"><i class="fas fa-user-plus"></i> Register New User</a>
+                <a href="/Admin/Reports"><i class="fas fa-chart-bar"></i> Reports & Analytics</a>
+                <a href="/Profile/Index"><i class="fas fa-user-cog"></i> Your Profile</a> <a href="/Privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            }
+            else if (User.IsInRole("Nurse") || User.IsInRole("Doctor"))
+            {
+                <a href="/Patient/Index"><i class="fas fa-hospital-user"></i> Patients</a>
+                <a href="/MedicalRecord/Index"><i class="fas fa-file-medical-alt"></i> Medical Records</a>
+                <a href="/Appointment/Index"><i class="fas fa-calendar-alt"></i> Appointments</a>
+                <a href="/Patient/Create"><i class="fas fa-user-plus"></i> Register New Patient</a>
+                <a href="/Profile/Index"><i class="fas fa-user-cog"></i> Your Profile</a> <a href="/Privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            }
+            else if (User.IsInRole("Assistant"))
+            {
+                <a href="/Patient/Index"><i class="fas fa-hospital-user"></i> Patients</a>
+                <a href="/MedicalRecord/Index"><i class="fas fa-file-medical-alt"></i> Medical Records</a>
+                <a href="/Profile/Index"><i class="fas fa-user-cog"></i> Your Profile</a> <a href="/Privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            }
+            else if (User.IsInRole("Staff"))
+            {
+                <a href="/Appointment/Index"><i class="fas fa-calendar-alt"></i> Appointments</a>
+                <a href="/MedicalRecord/Index"><i class="fas fa-file-medical"></i> My Medical Records</a>
+                <a href="/Profile/Index"><i class="fas fa-user-cog"></i> Your Profile</a> <a href="/Privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            }
+            else if (User.IsInRole("Student"))
+            {
+                <a href="/Appointment/Index"><i class="fas fa-calendar-alt"></i> Appointments</a>
+                <a href="/MedicalRecord/Index"><i class="fas fa-file-medical"></i> My Medical Records</a>
+                <a href="/Profile/Index"><i class="fas fa-user-cog"></i> Your Profile</a> <a href="/Privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            }
+            else
+            {
+                <p>No specific menu for your role.</p>
+                <a href="/Profile/Index"><i class="fas fa-user-cog"></i> Your Profile</a> <a href="/Privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            }
+        </div>
+        <div class="content sidebar-open" id="content">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <div class="content" id="content">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    <footer class="footer">
+        <div class="container">
+            &copy; 2025 - BOTHO University Clinic - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function () {
+            const sidebar = $('#sidebar');
+            const content = $('#content');
+            const menuToggle = $('#menuToggle');
+
+            menuToggle.on('click', function () {
+                sidebar.toggleClass('open');
+                content.toggleClass('sidebar-open');
+            });
+
+            $('.sidebar a').on('click', function () {
+                if ($(window).width() <= 768) {
+                    sidebar.removeClass('open');
+                    content.removeClass('sidebar-open');
+                }
+            });
+
+            $(window).on('resize', function () {
+                if ($(window).width() > 768) {
+                    sidebar.addClass('open');
+                    content.addClass('sidebar-open');
+                    menuToggle.hide();
+                } else {
+                    menuToggle.show();
+                }
+            });
+
+            if ($(window).width() > 768 && sidebar.length > 0 && sidebar.hasClass('open')) {
+                menuToggle.hide();
+            } else if ($(window).width() <= 768) {
+                menuToggle.show();
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

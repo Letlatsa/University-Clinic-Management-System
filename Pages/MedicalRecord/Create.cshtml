@@ -1,0 +1,147 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.MedicalRecord.CreateModel
+
+@{
+    ViewData["Title"] = "Create Medical Record";
+}
+
+<h1 class="text-maroon">Create Medical Record</h1>
+
+<h4 class="text-naive-blue">Medical Records</h4>
+<hr class="border-maroon" />
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label class="control-label text-naive-blue">Search Patient</label>
+                <div class="input-group">
+                    <input type="text" id="patientSearch" class="form-control" />
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-maroon text-white" id="searchButton">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.PatientId" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Patient
+                </label>
+                <select asp-for="MedicalRecords.PatientId" class="form-control" asp-items="ViewBag.PatientId"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.NurseName" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Nurse Name
+                </label>
+                <input asp-for="MedicalRecords.NurseName" class="form-control" />
+                <span asp-validation-for="MedicalRecords.NurseName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.Diagnosis" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Diagnosis
+                </label>
+                <input asp-for="MedicalRecords.Diagnosis" class="form-control" />
+                <span asp-validation-for="MedicalRecords.Diagnosis" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.TreatmentPlan" class="control-label text-naive-blue">
+                    Treatment Plan
+                </label>
+                <input asp-for="MedicalRecords.TreatmentPlan" class="form-control" />
+                <span asp-validation-for="MedicalRecords.TreatmentPlan" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.RecordDate" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Record Date
+                </label>
+                <input asp-for="MedicalRecords.RecordDate" class="form-control" type="date" />
+                <span asp-validation-for="MedicalRecords.RecordDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.LastUpdatedDate" class="control-label text-naive-blue">
+                    Last Updated Date
+                </label>
+                <input asp-for="MedicalRecords.LastUpdatedDate" class="form-control" type="date" />
+                <span asp-validation-for="MedicalRecords.LastUpdatedDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MedicalRecords.Status" class="control-label text-naive-blue">
+                    <span class="text-danger">*</span> Status
+                </label>
+                <select asp-for="MedicalRecords.Status" class="form-control" asp-items="ViewBag.StatusOptions"></select>
+                <span asp-validation-for="MedicalRecords.Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group text-center">
+                <input type="submit" value="Create" class="btn btn-maroon text-white" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a asp-page="Index" class="link-naive-blue">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            $("#searchButton").click(function () {
+                var searchText = $("#patientSearch").val();
+                $.get("/MedicalRecord/Create?handler=SearchPatients", { searchText: searchText }, function (data) {
+                    $("#MedicalRecords_PatientId").empty();
+                    $.each(data, function (index, item) {
+                        $("#MedicalRecords_PatientId").append($("<option>", {
+                            value: item.value,
+                            text: item.text
+                        }));
+                    });
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .border-maroon {
+        border-color: maroon;
+    }
+
+    .text-naive-blue {
+        color: #000080;
+    }
+
+    .link-naive-blue {
+        color: #000080;
+        text-decoration: none;
+    }
+
+        .link-naive-blue:hover {
+            text-decoration: underline;
+        }
+
+    .btn-maroon {
+        background-color: maroon;
+        border-color: maroon;
+    }
+
+        .btn-maroon:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+</style>

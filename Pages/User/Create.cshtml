@@ -1,0 +1,103 @@
+﻿@page
+@model University_Clinic_Management_System.Pages.User.CreateModel
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<h1 class="text-maroon">Create User</h1>
+
+<hr class="border-maroon" />
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ApplicationUser.UserName" class="text-naive-blue">Username</label>
+                <input asp-for="ApplicationUser.UserName" class="form-control" />
+                <span asp-validation-for="ApplicationUser.UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ApplicationUser.Email" class="text-naive-blue">Email</label>
+                <input asp-for="ApplicationUser.Email" class="form-control" />
+                <span asp-validation-for="ApplicationUser.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Password" class="text-naive-blue">Password</label>
+                <input type="password" asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="SelectedRole" class="text-naive-blue">Role</label>
+                <select asp-for="SelectedRole" class="form-control" asp-items="Model.RoleOptions">
+                    <option value="">-- Select Role --</option>
+                </select>
+                <span asp-validation-for="SelectedRole" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ApplicationUser.Name" class="text-naive-blue">Name</label>
+                <input asp-for="ApplicationUser.Name" class="form-control" />
+                <span asp-validation-for="ApplicationUser.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ApplicationUser.ContactInfo" class="text-naive-blue">Contact Info</label>
+                <input asp-for="ApplicationUser.ContactInfo" class="form-control" />
+                <span asp-validation-for="ApplicationUser.ContactInfo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group text-center">
+                <input type="submit" value="Create" class="btn btn-maroon text-white" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="text-center mt-3">
+    <a asp-page="./Index" class="link-naive-blue">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    .text-maroon {
+        color: maroon;
+    }
+
+    .border-maroon {
+        border-color: maroon;
+    }
+
+    .btn-maroon {
+        background-color: maroon;
+        border-color: maroon;
+    }
+
+        .btn-maroon:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+
+    .text-naive-blue {
+        color: #000080;
+    }
+
+    .link-naive-blue {
+        color: #000080;
+        text-decoration: none; /* Removes underline */
+    }
+
+        .link-naive-blue:hover {
+            text-decoration: underline; /* Adds underline on hover */
+        }
+</style>
